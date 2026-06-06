@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Headless Chicken — M. Mir Shekar</title>
+<style>
+  :root {
+    --navy: #1B3A6B;
+    --blue: #2E5DA6;
+    --light-blue: #EEF3FA;
+    --amber: #C8A000;
+    --amber-bg: #FFF8E7;
+    --amber-text: #5C4A00;
+    --body-text: #1A1A1A;
+    --muted: #555555;
+    --lighter: #777777;
+    --divider: #D0D8E8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #F7F9FC;
+    color: var(--body-text);
+    line-height: 1.85;
+    font-size: 17px;
+  }
+
+  .wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ── HEADER ── */
+  .cover {
+    background: linear-gradient(160deg, #0D2247 0%, #1B3A6B 55%, #2A5298 100%);
+    color: white;
+    padding: 64px 20px 52px;
+    text-align: center;
+  }
+  .cover h1 {
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .cover h1 span.fa {
+    display: block;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-family: 'B Nazanin', 'Tahoma', sans-serif;
+    direction: rtl;
+    margin-top: 10px;
+    opacity: 0.88;
+  }
+  .cover .subtitle {
+    font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+    font-style: italic;
+    opacity: 0.82;
+    max-width: 600px;
+    margin: 0 auto 20px;
+    line-height: 1.6;
+  }
+  .cover .byline {
+    font-size: 1rem;
+    opacity: 0.7;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* ── AUTHOR NOTE ── */
+  .author-note {
+    background: var(--amber-bg);
+    border-left: 5px solid var(--amber);
+    border-top: 1px solid var(--amber);
+    border-bottom: 1px solid var(--amber);
+    border-right: 1px solid var(--amber);
+    padding: 16px 20px;
+    margin: 36px 0 0;
+    font-size: 0.93rem;
+    color: var(--amber-text);
+    line-height: 1.7;
+    border-radius: 3px;
+  }
+  .author-note strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #9A7000;
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    background: white;
+    padding: 48px 40px;
+    margin-top: 0;
+  }
+  @media (max-width: 600px) {
+    .content { padding: 32px 20px; }
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 2px solid var(--divider);
+    margin: 40px 0;
+  }
+
+  /* ── ABSTRACT ── */
+  .abstract {
+    background: var(--light-blue);
+    border-left: 5px solid var(--navy);
+    padding: 20px 24px;
+    margin: 8px 0 36px;
+    border-radius: 3px;
+  }
+  .abstract p {
+    font-size: 0.97rem;
+    line-height: 1.8;
+    color: #1A2A4A;
+  }
+
+  /* ── SECTION HEADINGS ── */
+  .section-label {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+    font-family: Arial, sans-serif;
+  }
+
+  h2 {
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    color: var(--navy);
+    border-bottom: 3px solid var(--navy);
+    padding-bottom: 8px;
+    margin: 40px 0 16px;
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    color: var(--blue);
+    margin: 28px 0 10px;
+    font-weight: 700;
+  }
+
+  p {
+    margin-bottom: 18px;
+    line-height: 1.88;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    background: var(--light-blue);
+    border-left: 5px solid var(--navy);
+    padding: 18px 22px;
+    margin: 28px 0;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--navy);
+    line-height: 1.7;
+    border-radius: 3px;
+  }
+
+  /* ── BILINGUAL BLOCK ── */
+  .bilingual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 32px 0;
+    border: 1px solid var(--divider);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bilingual .en-col {
+    padding: 20px 22px;
+    background: #FAFCFF;
+    border-right: 1px solid var(--divider);
+    font-size: 0.93rem;
+    line-height: 1.8;
+  }
+  .bilingual .fa-col {
+    padding: 20px 22px;
+    background: #FDFDF9;
+    direction: rtl;
+    text-align: right;
+    font-family: 'B Nazanin', 'Tahoma', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.9;
+  }
+  .bilingual .col-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-family: Arial, sans-serif;
+  }
+  @media (max-width: 600px) {
+    .bilingual { grid-template-columns: 1fr; }
+    .bilingual .en-col { border-right: none; border-bottom: 1px solid var(--divider); }
+  }
+
+  /* ── FA BLOCK ── */
+  .fa-block {
+    direction: rtl;
+    text-align: right;
+    font-family: 'B Nazanin', 'Tahoma', sans-serif;
+    background: #FAFAF6;
+    border-right: 5px solid var(--blue);
+    padding: 18px 22px 18px 16px;
+    margin: 28px 0;
+    font-size: 1rem;
+    line-height: 1.95;
+    color: #1A1A1A;
+    border-radius: 3px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #0D2247;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 0.83rem;
+    letter-spacing: 0.5px;
+  }
+  .footer .copyright {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.88rem;
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="wrapper">
+    <h1>The Headless Chicken
+      <span class="fa">مرغ بی‌سر</span>
+    </h1>
+    <p class="subtitle">The Inertial Survival of a Dying Regime — and the Calculations of Those Who Wait</p>
+    <p class="byline">M. Mir Shekar &nbsp;·&nbsp; 2026</p>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="wrapper">
+<div class="content">
+
+  <!-- AUTHOR NOTE -->
+  <div class="author-note">
+    <strong>Author's Note</strong>
+    The views expressed in this text are my own personal opinions, sometimes informed by lived experience. This text does not represent any political party, group, or ideological movement.
+    <br><br>
+    <span style="font-family:'B Nazanin','Tahoma',sans-serif; direction:rtl; display:block; text-align:right; margin-top:8px; font-size:0.95rem; color:#6B4E00;">
+      آنچه در این متن می‌آید، نظر شخصی من است. این متن نماینده هیچ حزب، گروه، یا جریان سیاسی نیست.
+    </span>
+  </div>
+
+  <hr class="divider">
+
+  <!-- AT A GLANCE -->
+  <span class="section-label">At a Glance</span>
+  <div class="abstract">
+    <p>When a chicken's head is severed, the body runs for a few moments — not from will, not from life, but from inertia. This essay argues that the Islamic Republic of Iran is at precisely that stage: structural death has occurred, but the body is still running. The people of Iran who witness this motion should not mistake it for vitality. Western politicians who understand this situation, but choose to manage time rather than make decisions, are engaged in a deliberate act of postponement — deferring consequences to a future administration. This essay addresses both audiences and argues that the most probable end scenario is collapse from within — not an explosion, not an invasion, but a gradual quieting of forces that no longer have reason to stand.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION 1 -->
+  <h2>One — The Image of the Headless Chicken</h2>
+
+  <p>In physiology, there is a simple and unsettling fact: when a chicken's head is removed, the body runs. Not for a few seconds — sometimes for several minutes. Wings beating, legs churning, motion in every direction. An observer who watches from a distance, unfamiliar with physiology, might conclude that the animal is alive, powerful, resilient.</p>
+
+  <p>The reality is otherwise. The actual death occurred the moment the blade fell. What remains is spinal reflex — neural signals sent from the peripheral nervous system in the absence of a brain, firing from habit and prior programming. The peripheral system does not know there is no head. It sends its messages. The body responds. But this is no longer life.</p>
+
+  <div class="pull-quote">The difference between motion and life is precisely the distinction the people of Iran must learn to live inside.</div>
+
+  <div class="fa-block">
+    وقتی سر مرغی قطع می‌شود، بدنش برای چند لحظه می‌دود. نه از روی اراده، نه از روی حیات — بلکه از روی اینرسی. مرگ واقعی لحظه‌ای پیش اتفاق افتاده که تیغه فرود آمد. آنچه باقی مانده، رفلکس‌های نخاعی است — سیگنال‌هایی که در غیاب مغز، از روی عادت، همچنان ارسال می‌شوند.
+  </div>
+
+  <h3>1.1 — Political Inertia</h3>
+  <p>The Islamic Republic stands at a moment in Iranian history that maps cleanly onto this image. Its legitimacy has been annihilated — not gradually, but in successive waves: the suppression of 2009, the killing fields of 2019, the uprising of 2022. The mechanism that once generated legitimacy has ceased to function; this government can no longer solve its structural crises, open new horizons, or construct believable narratives. And yet its mechanical instruments — the apparatus of repression, the administrative bureaucracy, the murky financial arteries — continue to operate from force of habit and institutional inertia.</p>
+
+  <p>This is inertial survival. Not power, not dynamism. The mechanical repetition of patterns that no longer have a living source.</p>
+
+  <h3>1.2 — The Illusion of Power for Distant Observers</h3>
+  <p>The headless chicken looks alive to the uninformed observer. The Islamic Republic similarly attempts — through regional posturing, media propaganda, military displays, and the theater of diplomatic noise — to project an image of vitality and authority. But these maneuvers are not expressions of capability. They are the reflex responses of a structure in its death throes. The difference is subtle, but it is foundational.</p>
+
+  <hr class="divider">
+
+  <!-- SECTION 2 -->
+  <h2>Two — The People of Iran and the Paradox of Waiting</h2>
+
+  <p>A significant portion of the Iranian people — those who reject this government and have paid costs to demonstrate that rejection — face a painful paradox: they see the regime still standing, still arresting, still executing, still paying salaries. They see the <em>still</em> and they mistake it for <em>capable</em>. They watch the body run and conclude the animal is alive.</p>
+
+  <div class="pull-quote">The headless chicken runs — this is a fact. But the same headless chicken can no longer decide, cannot set direction, cannot build a future.</div>
+
+  <p>The cognitive error in this perception is the conflation of 'continued motion' with 'continued life.' A system can be simultaneously in structural collapse and still exercising mechanical power. These are not contradictions — they are precisely what characterizes the prolonged death of ideological regimes.</p>
+
+  <h3>2.1 — Why the Dying Takes So Long</h3>
+  <p>In biology, the headless chicken runs for minutes. In politics, a delegitimized system can run for years — for three reasons. First: the complexity of repressive instruments that depend not on a central command but on the distributed inertia of thousands of individual actors. Second: the mutual fear within the regime's own forces, where each faction knows that whoever blinks first loses. Third: the calculation paralysis among the population, where every individual waits for someone else to move first.</p>
+
+  <p>Together, these three factors manufacture the illusion of survival — not actual survival. The system does not reform, does not grow, does not find solutions to its crises. It simply continues, because ceasing requires someone to say 'enough' first — and no one wants to be that person.</p>
+
+  <hr class="divider">
+
+  <!-- SECTION 3 -->
+  <h2>Three — Western Politicians and the Logic of Short Horizons</h2>
+
+  <p>In the capitals of Europe and Washington, there are people who know. They have intelligence reports, analysts, and a reading of history. They understand that the Islamic Republic is in a state of terminal decline. But knowing is not the same as deciding.</p>
+
+  <p>A Western politician operating on a four- or eight-year mandate confronts a simple equation: the economic and security consequences of the Islamic Republic's collapse — energy markets, refugee flows, regional power vacuums — are complex, costly, and above all, unpredictable. If this collapse happens on my watch, I must answer for it. If it arrives in the next term, it is no longer my problem.</p>
+
+  <div class="pull-quote">This political postponement is a decision — not an absence of decision. And like any deferred debt, it accumulates interest.</div>
+
+  <h3>3.1 — Two Options on the Western Table</h3>
+  <p>What sits before Western policymakers is effectively a binary: the first option is acceleration — maximum pressure that hastens collapse and forces it to occur within the current political cycle, with all its attendant costs. The second option is artificial prolongation — dialogue, transaction, sanctions relief — not because anyone believes the Islamic Republic is reformable, but to defer its death to someone else's problem.</p>
+
+  <p>Both options share a common foundation: the acceptance that this system has no future. The difference is only in timing — and in who pays.</p>
+
+  <hr class="divider">
+
+  <!-- SECTION 4 -->
+  <h2>Four — The United States and the Real Objective</h2>
+
+  <p>If one moves past the layers of official communiqués, the objective the United States pursues with respect to Iran is relatively clear: transition away from the Islamic Republic to a different order — without mass killing, without a ground war, without occupation. This is the lesson of Iraq and Afghanistan, written in blood and money.</p>
+
+  <p>The primary instrument in this strategy is financial pressure. Sanctions are not, in their deepest logic, punitive. They are designed to sever the connection between the Islamic Republic's military and security forces and the financial resources that keep them in place. When salaries are delayed, when the economic privileges of the Revolutionary Guard's apparatus hollow out, when the children of mid-level managers can no longer travel to Europe — the incentive to stand firm erodes.</p>
+
+  <div class="pull-quote">No ideology can resist the permanent emptying of a bank account indefinitely.</div>
+
+  <hr class="divider">
+
+  <!-- SECTION 5 -->
+  <h2>Five — Collapse From Within: The Most Probable Scenario</h2>
+
+  <p>In the most probable scenario, the end of the Islamic Republic will not begin with a street revolution, nor with foreign bombardment. It will begin from within the apparatus of repression itself.</p>
+
+  <p>This moment arrives when mid-level commanders — not the senior leadership, but the individuals who actually give orders and execute them — conclude that the cost of continuing exceeds the cost of stopping. Not necessarily from principle or courage. From calculation.</p>
+
+  <h3>5.1 — The Dynamics of Mutual Fear</h3>
+  <p>At that moment, a peculiar dynamic takes shape: every force fears the force opposite it. The apparatus of repression knows that the population is in the streets — or will be. The population knows that the apparatus is no longer unified. This mutual uncertainty — where neither side knows exactly how committed the other truly is — can lead both sides to move with extreme caution.</p>
+
+  <p>In this condition, collapse without catastrophic turbulence becomes possible. Not painless — but perhaps without mass killing. Each side calculates. Neither fires first.</p>
+
+  <div class="pull-quote">A collapse driven by mutual fear is no less real than a revolution. It simply makes less noise.</div>
+
+  <h3>5.2 — The Chain of Fracture: From Confrontation to Isolation</h3>
+  <p>Within the Islamic Republic, the 'moderate' is not an independent identity — it is a transactional position. All factions share the same origin; what differs is the calculation, not the character. This distinction is subtle but foundational: when we speak of moderates in this context, we do not mean people with different values. We mean people with different interests who are willing to make a different deal to protect them.</p>
+
+  <p>This faction has attempted several times to distance itself from the cycle of power — and each time, the hardliners blocked its exit. But this blocking, rather than unifying the system, deepened the fracture. Moderates who initially sought accommodation and concession found themselves, at a certain point, compelled to confront the hardliners in order to preserve their own position. That confrontation did not stay behind closed doors.</p>
+
+  <div class="pull-quote">A fracture that moves from behind closed doors to the surface is no longer manageable — only choosable: either one side eliminates the other, or both collapse together.</div>
+
+  <p>The signs of this open confrontation are no longer hidden. Political resignations, calls for non-participation in shared gatherings, pressure to reopen closed spaces — these are not signs of the system's reformability. They are acts of power projection by one faction against another. The chain is in motion.</p>
+
+  <p>This trajectory ends in one place: the hardliners are left alone. Without the moderates' backing, without sufficient financial resources, under maximum external pressure — they arrive at precisely the table they spent years fleeing. This transaction will most probably contain two core elements: the handover of nuclear materials and facilities, and a commitment to halt ballistic missile production. In exchange, some guarantee of exit — or at minimum, the absence of prosecution.</p>
+
+  <p>This negotiation will appear to be a sign of life: the regime is still at the table, therefore still present. But negotiation from necessity is the signature of ending — not continuation. The headless chicken is in its final convulsion.</p>
+
+  <h3>5.3 — Total Collapse: The Moment Everyone Knows</h3>
+  <p>Following this transaction, no adhesive remains to hold the Islamic Republic's internal coalition together. Those who negotiated are stripped of ideological legitimacy — in the eyes of their former allies. Those who did not negotiate are left without backing and without resources. And the vast networks that lived for years on the regime's payments find themselves with neither financial incentive nor ideological motivation to remain.</p>
+
+  <p>It is at that moment that the people come into the streets — not as a calculated risk, but as the public registration of a reality that already existed. What is called total collapse is not a sudden event. It is the moment when everyone — simultaneously — understands that the system is no longer there.</p>
+
+  <hr class="divider">
+
+  <!-- SECTION 6 -->
+  <h2>Six — Conclusion: Time Is Expensive for Everyone</h2>
+
+  <p>For the people of Iran, the message of this analysis is singular: what you are witnessing is not life. Do not mistake the running of the headless chicken for power. Structural collapse has already occurred — even though the physical stoppage is not yet visible. This distinction is essential. The person who knows the chicken is headless does not fear its running.</p>
+
+  <p>For Western policymakers, the message is different but equally clear: postponing consequences does not reduce the cost — it transfers it to the future with interest. And each day that collapse is deferred, the headless chicken strikes someone else with its wings one more time.</p>
+
+  <div class="pull-quote">History tends not to be generous with those who waited for others to decide.</div>
+
+  <p>And for that final faction from within the Islamic Republic that eventually sits at the negotiating table — with whatever face they carry — a simple reminder: history keeps your names. Not necessarily for prosecution. But certainly for memory.</p>
+
+  <hr class="divider">
+
+  <!-- SOURCES -->
+  <h2>Sources and Methodological Note</h2>
+  <p>This essay draws on the author's observation and analysis of Iranian developments over the past decade, in conjunction with reporting from established research institutions including the RAND Corporation, Brookings Institution, Chatham House, the International Crisis Group, and the European Council on Foreign Relations. The central arguments emerge from the internal logic of the analysis, not from direct quotation. The author takes full personal responsibility for all analytical judgments.</p>
+
+</div><!-- end .content -->
+</div><!-- end .wrapper -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <p class="copyright">Copyright © 2026 by M. Mir Shekar. All rights reserved.</p>
+  <p>The Headless Chicken &nbsp;·&nbsp; مرغ بی‌سر &nbsp;·&nbsp; M. Mir Shekar</p>
+</div>
+
+</body>
+</html>
